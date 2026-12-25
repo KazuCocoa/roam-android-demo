@@ -19,7 +19,7 @@ public class MainActivity extends Activity {
         route = getIntent().getStringExtra("route");
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         getWindow().setStatusBarColor(INK);
-        if ("web".equals(route) || "extended".equals(route)) openPage();
+        if ("web".equals(route) || "extended".equals(route) || "timing".equals(route)) openPage();
         else screen(0);
     }
 
@@ -40,6 +40,13 @@ public class MainActivity extends Activity {
             }
         });
         setContentView(web);
+        if ("timing".equals(route)) {
+            String scenario = getIntent().getStringExtra("scenario");
+            int delay = getIntent().getIntExtra("delayMs", 1600);
+            web.loadUrl("file:///android_asset/timing.html?scenario="
+                    + android.net.Uri.encode(scenario == null ? "refresh" : scenario) + "&delay=" + delay);
+            return;
+        }
         String suffix = "hybrid".equals(route) ? "#hybrid" : "extended".equals(route) ? "?extended=1" : "";
         web.loadUrl("file:///android_asset/index.html" + suffix);
     }
