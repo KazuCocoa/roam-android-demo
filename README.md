@@ -18,6 +18,10 @@ adb -s $serial shell am start -S -W -n demo.roam.bench/.MainActivity --es route 
 
 The build creates a local development key under `build/` and verifies the signed APK. Keep that key for updates to the same emulator. Generated artifacts and signing keys are ignored by Git.
 
+## Native timing and seat grid
+
+The optional [Roam Lab build](native/README.md) adds a RecyclerView with 72 seats and repeatable stale element, ordering and fare timing failures. It includes the original activity and assets and installs alongside the standard APK. The original PowerShell build remains independent of Gradle.
+
 ## Run the same task four ways
 
 Change the launch extra to select a route.

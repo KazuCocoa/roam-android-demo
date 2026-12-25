@@ -1,0 +1,30 @@
+buildscript {
+    repositories { google(); mavenCentral() }
+    dependencies { classpath 'com.android.tools.build:gradle:9.5.3' }
+}
+apply plugin: 'com.android.application'
+
+def sharedActivity = tasks.register('copyRoamActivity', Sync) {
+    from('../MainActivity.java')
+    into(layout.buildDirectory.dir('generated/roam'))
+}
+
+android {
+    namespace 'demo.roam.bench'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'demo.roam.bench.lab'
+        minSdk 26
+        targetSdk 34
+    }
+    sourceSets.main {
+        java.srcDir 'build/generated/roam'
+        assets.srcDirs = ['../assets']
+    }
+}
+
+tasks.named('preBuild').configure { dependsOn sharedActivity }
+
+dependencies {
+    implementation 'androidx.recyclerview:recyclerview:1.4.0'
+}

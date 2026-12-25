@@ -1,4 +1,8 @@
 /build/
+/native/build/
+/native/.gradle/
+/native/.kotlin/
+/native/node_modules/
 /Roam.apk
 /Roam.apk.idsig
 *.jks
