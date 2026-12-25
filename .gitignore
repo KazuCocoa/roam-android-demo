@@ -1,0 +1,9 @@
+/build/
+/Roam.apk
+/Roam.apk.idsig
+*.jks
+*.keystore
+local.properties
+.idea/
+*.iml
+.DS_Store

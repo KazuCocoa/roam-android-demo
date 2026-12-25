@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Roam</title>
+<style>
+body{font:16px sans-serif,sans-serif;background:#faf7ed;color:#0e3033;margin:0;padding:22px}header{font-weight:900;color:#08675c;font-size:25px}small,time{float:right;font-size:11px;letter-spacing:1px;margin-top:9px}progress{width:100%;accent-color:#08675c}h1{font-size:30px;margin:12px 0}svg{width:100%;height:clamp(95px,22vh,170px);border-radius:22px;margin-bottom:10px}button{border:0;border-radius:16px;background:white;padding:14px;width:100%;color:inherit;font:bold 17px sans-serif;text-align:left;margin-bottom:10px}span{display:block;font:13px sans-serif;margin-top:4px;color:#526766}button.primary{background:#08675c;color:white;text-align:center;border-radius:30px;margin-top:20px}p{color:#08675c;font-weight:bold}
+</style>
+<header><small>JAPAN　/　DEMO</small>▲ roam</header>
+<progress max="4"></progress><h1></h1>
+<svg aria-hidden="true" viewBox="0 0 360 170" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="coral"/><stop offset="1" stop-color="#ffe8ab"/></linearGradient></defs><path fill="url(#sky)" d="M0 0H360V120H0Z"/><circle cx="258" cy="47" r="26" fill="#fff6ca"/><path fill="#41768a" d="M0 110L142 33H162L315 110Z"/><path fill="white" d="M90 62L142 33H162L212 60L175 52L162 70L145 49L119 64L126 50Z"/><path fill="#40aaaa" d="M0 108H360V170H0Z"/><path fill="#0e3033" d="M0 84L95 122H0ZM360 79L256 124H360ZM0 135L187 170L360 140V170H0Z"/></svg>
+<main></main><script>
+const script = document.createElement('script');
+const extended = location.pathname === '/extended' || new URLSearchParams(location.search).get('extended') === '1';
+script.src = extended ? 'extended.js' : 'flow.js';
+document.body.append(script);
+</script></html>
