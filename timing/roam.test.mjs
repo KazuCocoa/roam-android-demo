@@ -10,7 +10,7 @@ const reference = {
   C: {eventually: true},
   D: {wait: {state: 'hidden', selector: '#sheet'}},
   E: {wait: {state: 'visible', selector: '#run42'}, selector: '#run42'},
-  F: {selector: '#express'},
+  F: {wait: {state: 'visible', selector: '#trips > #local:first-child'}, selector: '#express'},
   G: {wait: {state: 'text', selector: '#fare', text: '¥4,200'}},
   H: {eventually: true},
 };

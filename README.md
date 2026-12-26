@@ -117,7 +117,10 @@ npm test
 ```
 
 `broken` runs the original test for each case once and is expected to fail.
-`reference` runs the example repairs under four delays each. Case H checks
+`reference` runs the example repairs under four delays each. Case F waits
+for Local to move to first place before selecting Express by ID. Express
+is present in both orders, so the final status alone cannot prove the sort
+finished before selection. Case H checks
 that the single-ticket assertion **fails** and that the observed count is two.
 Its passing reference test confirms that the defect was detected. Set
 `$env:CASES = 'AC'` to run only refresh and receipt. Cases A–H follow the table order.
