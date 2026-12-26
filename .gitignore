@@ -3,6 +3,7 @@
 /native/.gradle/
 /native/.kotlin/
 /native/node_modules/
+/timing/node_modules/
 /Roam.apk
 /Roam.apk.idsig
 *.jks
