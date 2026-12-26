@@ -1,4 +1,5 @@
 /build/
+/timing/node_modules/
 /Roam.apk
 /Roam.apk.idsig
 *.jks

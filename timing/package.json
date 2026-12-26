@@ -1,0 +1,11 @@
+{
+  "name": "roam-timing-examples",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test roam.test.mjs"
+  },
+  "devDependencies": {
+    "webdriverio": "9.32.0"
+  }
+}
