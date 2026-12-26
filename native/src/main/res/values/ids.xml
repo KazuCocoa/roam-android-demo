@@ -1,0 +1,4 @@
+<resources>
+    <item type="id" name="seat" />
+    <item type="id" name="seats" />
+</resources>

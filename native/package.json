@@ -1,0 +1,7 @@
+{
+  "name": "roam-native-grid-examples",
+  "private": true,
+  "type": "module",
+  "scripts": {"test": "node --test seats.test.mjs"},
+  "devDependencies": {"webdriverio": "9.32.0"}
+}
