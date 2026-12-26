@@ -29,3 +29,18 @@ jobs:
           $PSNativeCommandUseErrorActionPreference = $true
           & "$env:ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager.bat" "platforms;android-36" "build-tools;36.0.0"
           ./build.ps1
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.9.4'
+          cache-disabled: true
+      - name: Check the native WebdriverIO script and build Roam Lab
+        working-directory: native
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          node --check seats.test.mjs
+          gradle --no-daemon assembleDebug
