@@ -8,6 +8,7 @@ import android.os.Looper;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.LinearLayout;
+import android.widget.Switch;
 import android.widget.TextView;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -63,6 +64,11 @@ public final class TriageActivity extends Activity {
         });
     }
 
+    private void flash(String message, String restored, int ms) {
+        clock.postDelayed(() -> status.setText(message), ms);
+        clock.postDelayed(() -> status.setText(restored), ms + 800);
+    }
+
     private void show(Intent intent) {
         clock.removeCallbacksAndMessages(null);
         String id = intent.getStringExtra("scenario");
@@ -77,6 +83,38 @@ public final class TriageActivity extends Activity {
         status.setText("Ready");
         screen.addView(status);
         switch (id == null ? "R" : id) {
+            case "saved":
+            case "resaved":
+                status.setText("Saved");
+                button("Save trip", () -> {
+                    if ("resaved".equals(id)) {
+                        status.setText("Saving");
+                        clock.postDelayed(() -> status.setText("Saved"), ms);
+                    }
+                });
+                break;
+            case "switch":
+                Switch alerts = new Switch(this);
+                alerts.setText("Alerts");
+                alerts.setContentDescription("Alerts");
+                alerts.setClickable(false);
+                screen.addView(alerts);
+                button("Enable alerts", () -> clock.postDelayed(() -> alerts.setChecked(true), ms));
+                break;
+            case "loading":
+                status.setText("Loading");
+                button("Finish loading", () -> clock.postDelayed(() -> status.setText("Ready"), ms));
+                break;
+            case "error":
+            case "quiet":
+                button("Check fare", () -> {
+                    if ("error".equals(id)) flash("Network error", "Ready", ms);
+                });
+                break;
+            case "revert":
+                status.setText("Seat available");
+                button("Hold seat", () -> flash("Seat held", "Seat available", ms));
+                break;
             case "A":
                 button("Refresh seats", () -> {
                     screen.removeViewAt(2);

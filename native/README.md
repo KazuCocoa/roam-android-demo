@@ -17,9 +17,28 @@ adb -s $env:ANDROID_SERIAL shell am start -W -n $fixture --es scenario S --ei de
 
 Use the launcher or change the scenario extra to reset the fixture. A new intent cancels outstanding timers. Delays default to 0 and are clamped to 0–5000 ms. To run the original demo, start `demo.roam.bench.lab/demo.roam.bench.MainActivity` with a route from the [parent README](../README.md).
 
+## Observe delayed and temporary feedback
+
+Launch the fixture with the scenario names below. The delay starts on
+the tap. For transient feedback it controls when the message appears.
+
+| Scenario | Action | Expected observation |
+| --- | --- | --- |
+| saved / resaved | Save trip | Saved stays visible / changes to Saving and back to Saved |
+| switch | Enable alerts | Alerts becomes checked |
+| loading | Finish loading | Loading changes to Ready |
+| error / quiet | Check fare | Network error appears for 800 ms / Ready stays visible |
+| revert | Hold seat | Seat held appears for 800 ms before Seat available returns |
+
+With the lab APK installed, a local UiAutomator2 server running and
+`ANDROID_SERIAL` set, run `node --test feedback.test.mjs` after installing
+the dependencies below. It also exercises the corrected flows for A and B.
+The unchanged saved and quiet variants are negative controls for agents.
+The tests use the status view and switch state, with one tap per action.
+
 ## Reproduce a failure
 
-Each scenario starts with `Ready` in `android:id/message`. Use a portrait emulator. The seat grid is deliberately dense for automation testing. A GridLayoutManager lays out 12 rows of six seats in a RecyclerView. UiAutomator2 can expose its accessibility class as `android.widget.GridView`. Use the container ID `demo.roam.bench.lab:id/seats` when you need to locate the grid.
+The scenarios below start with `Ready` in `android:id/message`. Use a portrait emulator. The seat grid is deliberately dense for automation testing. A GridLayoutManager lays out 12 rows of six seats in a RecyclerView. UiAutomator2 can expose its accessibility class as `android.widget.GridView`. Use the container ID `demo.roam.bench.lab:id/seats` when you need to locate the grid.
 
 | Scenario | How to reproduce | How to verify |
 | --- | --- | --- |
